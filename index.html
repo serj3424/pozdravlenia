@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>С Днём Рождения! Тепло и нежность</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff8f8 0%, #ffe8e8 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            color: #a1222b;
+        }
+
+        /* ========= ФОН ИЗ СЛОВ "С ДНЁМ РОЖДЕНИЯ" (оставлен лёгким) ========= */
+        .word-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            opacity: 0.1;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #c0392b;
+        }
+
+        .word-wall {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-content: space-around;
+            transform: rotate(-5deg);
+            animation: slowDrift 40s linear infinite;
+        }
+
+        .word-item {
+            font-size: clamp(28px, 4vw, 52px);
+            white-space: nowrap;
+            margin: 1rem 2rem;
+            opacity: 0.5;
+            text-shadow: 0 0 4px rgba(180, 40, 40, 0.3);
+            letter-spacing: 2px;
+        }
+
+        @keyframes slowDrift {
+            0% { transform: translate(0, 0) rotate(-5deg); }
+            50% { transform: translate(-2%, -1%) rotate(-4deg); }
+            100% { transform: translate(0, 0) rotate(-5deg); }
+        }
+
+        @media (max-width: 680px) {
+            .word-item { font-size: 22px; margin: 0.8rem 1.2rem; }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.8rem 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ========= КРАСИВЫЙ СВЕТЯЩИЙСЯ ЗАГОЛОВОК ========= */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 12;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.9rem;
+            font-weight: 900;
+            color: #ffebc2;
+            text-shadow: 0 0 8px #ff4d4d, 0 0 20px #ff2b2b, 0 0 35px #ff8c8c, 0 0 70px #ff5e5e;
+            letter-spacing: -0.3px;
+            animation: titleGlowPulse 1.8s ease-in-out infinite alternate, titleGlowAppear 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+
+        @keyframes titleGlowPulse {
+            0% {
+                text-shadow: 0 0 5px #ff4d4d, 0 0 15px #ff2b2b, 0 0 25px #ff8c8c;
+                color: #ffefcf;
+            }
+            100% {
+                text-shadow: 0 0 15px #ff7b7b, 0 0 35px #ff3a3a, 0 0 55px #ffbaba, 0 0 90px #ff6060;
+                color: #fff5e6;
+            }
+        }
+
+        @keyframes titleGlowAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+                filter: blur(8px);
+            }
+            40% {
+                opacity: 0.6;
+                transform: translateY(-5px) scale(1.02);
+                filter: blur(2px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-top: 0.7rem;
+            color: #bf4b4b;
+            font-weight: 500;
+            background: rgba(255, 245, 245, 0.7);
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            transform: scale(0.95);
+            animation: subtitlePop 0.8s ease-out 0.4s forwards;
+        }
+
+        @keyframes subtitlePop {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0 2rem;
+            position: relative;
+            z-index: 12;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(6px);
+            border-radius: 42px 18px 42px 18px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 20px 32px -12px rgba(150, 30, 30, 0.2);
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(255, 190, 190, 0.7);
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            background: #ffffff;
+            box-shadow: 0 28px 38px -14px rgba(170, 40, 40, 0.35);
+            border-color: #ffacac;
+        }
+
+        .wish-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #632e2c;
+            font-weight: 500;
+        }
+
+        .love-message {
+            background: rgba(210, 70, 70, 0.1);
+            border-radius: 50px;
+            padding: 1.5rem 1.8rem;
+            margin: 2.2rem 0 1.5rem;
+            text-align: center;
+            border: 1px solid #ffb4b4;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+            position: relative;
+            z-index: 12;
+        }
+
+        .love-message p {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #b82b2b;
+            letter-spacing: -0.2px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+            position: relative;
+            z-index: 12;
+        }
+
+        .gentle-btn, .postcard-btn {
+            background: linear-gradient(105deg, #c53a2f, #e06262);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 8px 18px rgba(180, 50, 50, 0.3);
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .postcard-btn {
+            background: linear-gradient(105deg, #b34180, #d45c8c);
+            box-shadow: 0 8px 18px rgba(180, 70, 100, 0.3);
+        }
+
+        .gentle-btn:hover, .postcard-btn:hover {
+            transform: scale(1.02);
+            filter: brightness(1.02);
+            box-shadow: 0 12px 22px rgba(190, 40, 40, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: #c46262;
+            font-weight: 500;
+            position: relative;
+            z-index: 12;
+        }
+
+        /* ========= МОДАЛЬНОЕ ОКНО (ОТКРЫТКА С ФОТОГРАФИЯМИ) ========= */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 20000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: linear-gradient(145deg, #fff5f2, #ffe8e4);
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            border-radius: 48px 24px 48px 24px;
+            padding: 1.8rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            border: 2px solid #ffc2c2;
+            position: relative;
+            animation: modalPop 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            overflow-y: auto;
+        }
+
+        @keyframes modalPop {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #bc3f2e;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-sub {
+            text-align: center;
+            color: #c95c5c;
+            margin-bottom: 1.8rem;
+            font-weight: 500;
+            border-bottom: 2px dashed #ffb4b4;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 0.3rem;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .photo-item {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid #ffe0e0;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 28px rgba(160, 40, 40, 0.2);
+            border-color: #ffaaaa;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.02);
+        }
+
+        .photo-caption {
+            padding: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: #b34949;
+            background: #fffaf7;
+            font-size: 0.85rem;
+        }
+
+        .close-modal-btn {
+            background: #c95c5c;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .close-modal-btn:hover {
+            background: #a73e3e;
+            transform: scale(1.02);
+        }
+
+        .placeholder-photo {
+            background: linear-gradient(145deg, #ffdddd, #ffc2c2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 180px;
+            font-size: 3rem;
+            color: #b34e4e;
+        }
+
+        @keyframes softReveal {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Атмосферные летающие элементы */
+        .floating-ambient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 22px;
+            opacity: 0.6;
+            animation: floatSoft 12s linear forwards;
+            filter: drop-shadow(0 0 3px rgba(255,100,100,0.3));
+        }
+
+        @keyframes floatSoft {
+            0% { transform: translateY(100vh) scale(0.6) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-15vh) scale(1) rotate(12deg); opacity: 0; }
+        }
+
+        /* Стили для больших взлетающих сердечек и салюта */
+        .big-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10020;
+            font-size: 0px;
+            animation: flyUpHeart 2.2s ease-out forwards;
+            filter: drop-shadow(0 0 6px rgba(255, 80, 120, 0.6));
+        }
+        @keyframes flyUpHeart {
+            0% {
+                transform: translateY(0) scale(0.7);
+                opacity: 1;
+            }
+            60% {
+                opacity: 0.9;
+                transform: translateY(-200px) scale(1.2);
+            }
+            100% {
+                transform: translateY(-500px) scale(0.4);
+                opacity: 0;
+            }
+        }
+        .confetti-flower {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background-color: #f28b82;
+            opacity: 0.9;
+            pointer-events: none;
+            z-index: 10018;
+            border-radius: 50%;
+            animation: fallBlossom 0.9s ease-out forwards;
+        }
+        @keyframes fallBlossom {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100px) rotate(200deg); opacity: 0; }
+        }
+        .cursor-spark {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10002;
+            font-size: 18px;
+            transform: translate(-50%, -50%);
+            animation: fadeSpark 0.7s forwards;
+        }
+        @keyframes fadeSpark {
+            0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.7); }
+            100% { opacity: 0; transform: translate(-50%, -80%) scale(1.4); }
+        }
+
+        /* =========  ЛЕТАЮЩИЕ ОБЪЕКТЫ: БАБОЧКА, 6 ОБЛАКОВ, СОЛНЦЕ, 10 ЗВЁЗД ========= */
+        .flying-object {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10050;
+            filter: drop-shadow(0 8px 15px rgba(0,0,0,0.15));
+            transition: transform 0.05s linear;
+        }
+        .butterfly {
+            width: 85px;
+            height: 85px;
+        }
+        .butterfly svg {
+            width: 100%;
+            height: 100%;
+            animation: butterflyWing 0.28s ease-in-out infinite alternate;
+            transform-origin: center;
+        }
+        @keyframes butterflyWing {
+            0% { transform: scaleX(1); }
+            100% { transform: scaleX(0.65); }
+        }
+        .cloud {
+            width: 100px;
+            height: 65px;
+            opacity: 0.85;
+            animation: cloudFloat 3s ease-in-out infinite alternate;
+        }
+        @keyframes cloudFloat {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(6px); }
+        }
+        .sun {
+            width: 75px;
+            height: 75px;
+            animation: sunRotate 12s linear infinite;
+        }
+        @keyframes sunRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .star-object {
+            width: 48px;
+            height: 48px;
+            animation: starTwinkle 1.4s ease-in-out infinite alternate;
+        }
+        @keyframes starTwinkle {
+            0% { opacity: 0.7; transform: scale(0.95); filter: drop-shadow(0 0 2px gold);}
+            100% { opacity: 1; transform: scale(1.1); filter: drop-shadow(0 0 12px #ffdd88);}
+        }
+        @media (max-width: 680px) {
+            .butterfly { width: 60px; height: 60px; }
+            .cloud { width: 70px; height: 45px; }
+            .sun { width: 55px; height: 55px; }
+            .star-object { width: 36px; height: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="word-background">
+    <div class="word-wall" id="wordWall"></div>
+</div>
+
+<div class="floating-ambient" id="floatingAmbient"></div>
+
+<!-- ЛЕТАЮЩАЯ БАБОЧКА с рисунком -->
+<div class="flying-object butterfly" id="butterfly">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 45 C30 18, 5 15, 3 32 C1 49, 22 62, 38 57 C48 54, 50 48, 50 45Z" fill="#FF6B6B" stroke="#C0392B" stroke-width="1.8"/>
+        <path d="M50 45 C70 18, 95 15, 97 32 C99 49, 78 62, 62 57 C52 54, 50 48, 50 45Z" fill="#FF8A8A" stroke="#C0392B" stroke-width="1.8"/>
+        <path d="M50 48 C46 60, 38 78, 36 85 C34 90, 42 94, 50 94 C58 94, 66 90, 64 85 C62 78, 54 60, 50 48Z" fill="#E85D5D" stroke="#B83131" stroke-width="1.5"/>
+        <ellipse cx="50" cy="65" rx="6" ry="20" fill="#8B3A3A" stroke="#5A1E1E" stroke-width="1.2"/>
+        <circle cx="50" cy="43" r="5.5" fill="#2C1810" stroke="#5A2A1A" stroke-width="1.2"/>
+        <path d="M46 39 C42 32, 38 28, 36 25" stroke="#2C1810" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M54 39 C58 32, 62 28, 64 25" stroke="#2C1810" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="36" cy="24" r="2.5" fill="#FFB347"/>
+        <circle cx="64" cy="24" r="2.5" fill="#FFB347"/>
+        <circle cx="48" cy="42" r="1.5" fill="white"/>
+        <circle cx="52" cy="42" r="1.5" fill="white"/>
+        <circle cx="28" cy="32" r="4" fill="#FFB3B3" opacity="0.7"/>
+        <circle cx="72" cy="32" r="4" fill="#FFB3B3" opacity="0.7"/>
+    </svg>
+</div>
+
+<!-- Облака с рисунком (6шт) -->
+<div class="flying-object cloud" id="cloud1"></div>
+<div class="flying-object cloud" id="cloud2"></div>
+<div class="flying-object cloud" id="cloud3"></div>
+<div class="flying-object cloud" id="cloud4"></div>
+<div class="flying-object cloud" id="cloud5"></div>
+<div class="flying-object cloud" id="cloud6"></div>
+
+<!-- Солнце с рисунком -->
+<div class="flying-object sun" id="sun">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="22" fill="#FFD93D" stroke="#F4A100" stroke-width="2"/>
+        <g stroke="#FFB800" stroke-width="3" stroke-linecap="round">
+            <line x1="50" y1="18" x2="50" y2="8"/>
+            <line x1="50" y1="82" x2="50" y2="92"/>
+            <line x1="18" y1="50" x2="8" y2="50"/>
+            <line x1="82" y1="50" x2="92" y2="50"/>
+            <line x1="30" y1="30" x2="23" y2="23"/>
+            <line x1="70" y1="70" x2="77" y2="77"/>
+            <line x1="70" y1="30" x2="77" y2="23"/>
+            <line x1="30" y1="70" x2="23" y2="77"/>
+        </g>
+        <circle cx="50" cy="50" r="14" fill="#FFED85"/>
+        <circle cx="43" cy="47" r="2.5" fill="#E89500"/>
+        <circle cx="57" cy="47" r="2.5" fill="#E89500"/>
+        <path d="M46 56 Q50 62, 54 56" stroke="#E89500" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+</div>
+
+<!-- 10 ЛЕТАЮЩИХ ЗВЁЗД с оригинальным рисунком -->
+<div class="flying-object star-object" id="star1"></div><div class="flying-object star-object" id="star2"></div>
+<div class="flying-object star-object" id="star3"></div><div class="flying-object star-object" id="star4"></div>
+<div class="flying-object star-object" id="star5"></div><div class="flying-object star-object" id="star6"></div>
+<div class="flying-object star-object" id="star7"></div><div class="flying-object star-object" id="star8"></div>
+<div class="flying-object star-object" id="star9"></div><div class="flying-object star-object" id="star10"></div>
+
+<div class="container">
+    <div class="hero">
+        <h1>✨ С Днём Рождения! ✨</h1>
+        <p>💫 Пусть этот день согревает тебя любовью и нежностью 💫</p>
+    </div>
+
+    <div class="wishes-grid" id="wishesGrid"></div>
+
+    <div class="love-message" id="loveMessage">
+        <p>🌸 Ты — самое тёплое чудо в моей жизни. Будь счастлива каждый миг! 🌸</p>
+    </div>
+
+    <div class="button-group">
+        <button class="gentle-btn" id="burstGentleBtn">💗 Немного волшебства 💗</button>
+        <button class="postcard-btn" id="openPostcardBtn">✨ Открытка ✨</button>
+    </div>
+
+    <footer>
+        <span>🌹 С бесконечной любовью и самыми тёплыми пожеланиями (от Сережки) 🌹</span>
+    </footer>
+</div>
+
+<!-- Модальное окно открытки -->
+<div class="modal-overlay" id="postcardModal">
+    <div class="modal-card">
+        <h2>📸 Открытка-воспоминание</h2>
+        <div style="text-align: center;"><span class="modal-sub">❤️ Тёплые моменты ❤️</span></div>
+        <div class="photo-gallery" id="photoGallery"></div>
+        <button class="close-modal-btn" id="closeModalBtn">Закрыть открытку 💌</button>
+    </div>
+</div>
+
+<script>
+    // Фон из слов
+    function buildWordBackground() {
+        const wall = document.getElementById('wordWall');
+        if (!wall) return;
+        const phrases = ["С Днём Рождения!", "Happy Birthday!", "С днём рождения 💖", "С любовью!", "С днём рождения! 🌸"];
+        wall.innerHTML = '';
+        for (let i = 0; i < 80; i++) {
+            const span = document.createElement('div');
+            span.classList.add('word-item');
+            span.textContent = phrases[i % phrases.length] + (Math.random() > 0.7 ? " ✨" : "");
+            span.style.fontSize = (Math.floor(Math.random() * 28) + 22) + 'px';
+            span.style.opacity = Math.random() * 0.4 + 0.2;
+            wall.appendChild(span);
+        }
+    }
+
+    // Пожелания
+    const wishesList = [
+        { text: "Пусть твоя жизнь цветёт яркими красками, как самый красивый сад!" },
+        { text: "Пусть звёзды исполняют твои самые сокровенные желания!" },
+        { text: "Желаю неожиданных приятных сюрпризов, исполнения мечт и дней, полных радостных открытий!" },
+        { text: "Желаю лёгкости на подъём, удачи во всех начинаниях!" },
+        { text: "Пусть жизнь будет как самый вкусный торт: сладкой, яркой и с приятными сюрпризами внутри. Люблю тебя!" },
+        { text: "Покоряй вершины, радуйся победам и знай: ты уникальна. Пусть удача всегда идёт рядом!" }
+    ];
+
+    function buildWishes() {
+        const grid = document.getElementById('wishesGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        wishesList.forEach((wish, idx) => {
+            const card = document.createElement('div');
+            card.className = 'wish-card';
+            card.style.animation = `softReveal 0.45s ease-out ${idx * 0.04}s both`;
+            card.innerHTML = `<div class="wish-text">${wish.text}</div>`;
+            card.addEventListener('click', (e) => {
+                createBlossomBurst(e.clientX, e.clientY);
+                showFloatingNote(wish.text.substring(0, 40) + '…');
+            });
+            grid.appendChild(card);
+        });
+    }
+
+    // Галерея
+    const photosCollection = [
+        { src: "https://i.postimg.cc/ncjsWByY/IMG-20260422-132618.png?auto=format", caption: "⭐ Яркий момент", fallback: "📸" },
+        { src: "https://i.postimg.cc/131zYTc1/IMG-20260422-132616.png?auto=format", caption: "❤️ С любовью для тебя", fallback: "⭐" },
+        { src: "https://i.postimg.cc/c1VY0FMT/IMG-20260422-132614.png?auto=format", caption: "❤️ С любовью", fallback: "❤️" },
+        { src: "https://i.postimg.cc/52MfWDYF/IMG-20260421-214223.png?auto=format", caption: "⭐ Нежный момент", fallback: "⭐" },
+        { src: "https://i.postimg.cc/fTsM660k/IMG-20260421-214227.png?auto=format", caption: "⭐ Красивый кадр", fallback: "❤️" },
+        { src: "https://i.postimg.cc/25LpqwZp/IMG-20260421-214231.png?auto=format", caption: "🌹 Наше счастье", fallback: "🌹" }
+    ];
+    function buildPhotoGallery() {
+        const gallery = document.getElementById('photoGallery');
+        if (!gallery) return;
+        gallery.innerHTML = '';
+        photosCollection.forEach((photo, idx) => {
+            const div = document.createElement('div');
+            div.className = 'photo-item';
+            const img = document.createElement('img');
+            img.src = photo.src;
+            img.alt = `Фото ${idx+1}`;
+            img.loading = "lazy";
+            img.referrerPolicy = "no-referrer";
+            img.onerror = () => {
+                img.style.display = 'none';
+                const placeholder = document.createElement('div');
+                placeholder.className = 'placeholder-photo';
+                placeholder.innerHTML = photo.fallback + '<br><span style="font-size:12px;">❤️ фото</span>';
+                if (img.parentNode && !img.parentNode.querySelector('.placeholder-photo')) img.parentNode.insertBefore(placeholder, img);
+            };
+            const caption = document.createElement('div');
+            caption.className = 'photo-caption';
+            caption.innerText = photo.caption;
+            div.appendChild(img); div.appendChild(caption);
+            div.addEventListener('click', (e) => showFloatingNote(photo.caption));
+            gallery.appendChild(div);
+        });
+    }
+
+    // Функция создания летающих объектов (общая)
+    function createFlyingObject(element, speed = 0.9) {
+        if (!element) return;
+        let x = Math.random() * (window.innerWidth - 100) + 50;
+        let y = Math.random() * (window.innerHeight - 100) + 50;
+        let dirX = (Math.random() - 0.5) * 1.8;
+        let dirY = (Math.random() - 0.5) * 1.6;
+        let targetX = dirX, targetY = dirY;
+        let spd = speed;
+        function update() {
+            if (Math.random() < 0.02) { targetX = (Math.random() - 0.5) * 2.2; targetY = (Math.random() - 0.5) * 1.9; spd = speed * (Math.random() * 0.6 + 0.7); }
+            dirX += (targetX - dirX) * 0.05; dirY += (targetY - dirY) * 0.05;
+            let len = Math.hypot(dirX, dirY); if (len > 0) { dirX = dirX / len * spd; dirY = dirY / len * spd; }
+            x += dirX; y += dirY;
+            const w = element.offsetWidth, h = element.offsetHeight;
+            if (x <= 10) { x = 11; targetX = Math.abs(targetX); dirX = Math.abs(dirX); }
+            if (x >= window.innerWidth - w - 10) { x = window.innerWidth - w - 11; targetX = -Math.abs(targetX); dirX = -Math.abs(dirX); }
+            if (y <= 10) { y = 11; targetY = Math.abs(targetY); dirY = Math.abs(dirY); }
+            if (y >= window.innerHeight - h - 10) { y = window.innerHeight - h - 11; targetY = -Math.abs(targetY); dirY = -Math.abs(dirY); }
+            let angle = Math.atan2(dirY, dirX) * 180 / Math.PI;
+            element.style.transform = element.classList.contains('butterfly') ? `rotate(${angle + 15}deg)` : `rotate(${angle + 90}deg)`;
+            element.style.left = x + 'px'; element.style.top = y + 'px';
+            requestAnimationFrame(update);
+        }
+        update();
+    }
+
+    // Заполняем облака и звёзды красивым SVG
+    const cloudSvg = `<svg viewBox="0 0 120 80" fill="none"><circle cx="35" cy="50" r="22" fill="white" stroke="#E8E8E8" stroke-width="1.5"/><circle cx="58" cy="40" r="28" fill="white" stroke="#E8E8E8" stroke-width="1.5"/><circle cx="85" cy="48" r="20" fill="white" stroke="#E8E8E8" stroke-width="1.5"/><circle cx="70" cy="58" r="18" fill="white" stroke="#E8E8E8" stroke-width="1.5"/><circle cx="45" cy="62" r="16" fill="white" stroke="#E8E8E8" stroke-width="1.5"/><rect x="35" y="58" width="55" height="18" rx="9" fill="white" stroke="#E8E8E8" stroke-width="1"/></svg>`;
+    for (let i = 1; i <= 6; i++) {
+        const cloud = document.getElementById(`cloud${i}`);
+        if (cloud) { cloud.innerHTML = cloudSvg; createFlyingObject(cloud, 0.55 + Math.random() * 0.2); }
+    }
+    // Звёзды (10 штук) с ярким рисунком
+    const starSvg = `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="50,10 61,40 93,40 68,58 79,88 50,69 21,88 32,58 7,40 39,40" fill="#FFD966" stroke="#F2A900" stroke-width="2.5"/><circle cx="50" cy="50" r="12" fill="#FFF2BF" stroke="#E69D00"/><circle cx="44" cy="48" r="2.2" fill="#E68A00"/><circle cx="56" cy="48" r="2.2" fill="#E68A00"/><path d="M48 55 Q50 62 52 55" stroke="#E68A00" fill="none" stroke-width="2"/></svg>`;
+    for (let i = 1; i <= 10; i++) {
+        const star = document.getElementById(`star${i}`);
+        if (star) { star.innerHTML = starSvg; createFlyingObject(star, 0.7 + Math.random() * 0.4); }
+    }
+    createFlyingObject(document.getElementById('butterfly'), 1.0);
+    createFlyingObject(document.getElementById('sun'), 0.65);
+
+    // Модалка
+    const modal = document.getElementById('postcardModal');
+    document.getElementById('openPostcardBtn')?.addEventListener('click', () => { modal.classList.add('active'); document.body.style.overflow = 'hidden'; });
+    document.getElementById('closeModalBtn')?.addEventListener('click', () => { modal.classList.remove('active'); document.body.style.overflow = ''; });
+    modal?.addEventListener('click', (e) => { if (e.target === modal) { modal.classList.remove('active'); document.body.style.overflow = ''; } });
+
+    // Вспомогательные эффекты
+    function createBlossomBurst(x, y) {
+        for (let i = 0; i < 18; i++) {
+            const conf = document.createElement('div'); conf.classList.add('confetti-flower');
+            conf.style.backgroundColor = ['#ff9f9f', '#f7a8a8', '#ffcdb0', '#f5a3c7'][Math.floor(Math.random() * 4)];
+            conf.style.left = (x + (Math.random() - 0.5) * 50) + 'px';
+            conf.style.top = (y + (Math.random() - 0.5) * 40) + 'px';
+            conf.style.width = Math.random() * 10 + 6 + 'px'; conf.style.height = Math.random() * 10 + 6 + 'px';
+            document.body.appendChild(conf); setTimeout(() => conf.remove(), 800);
+        }
+    }
+    function showFloatingNote(text) {
+        const toast = document.createElement('div');
+        toast.innerText = `✨ ${text} ✨`;
+        toast.style.cssText = 'position:fixed; bottom:25%; left:50%; transform:translateX(-50%); background:#fff3f0; color:#bc3f2e; padding:10px 26px; border-radius:40px; font-weight:bold; font-size:1.15rem; box-shadow:0 8px 22px rgba(170,60,60,0.25); border:1px solid #ffbbbb; z-index:10020; font-family:Quicksand; backdrop-filter:blur(12px); text-align:center;';
+        document.body.appendChild(toast);
+        setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.4s'; setTimeout(() => toast.remove(), 450); }, 1800);
+    }
+
+    // НОВЫЙ ЭФФЕКТ: БОЛЬШИЕ СЕРДЕЧКИ И САЛЮТ (при нажатии кнопки "Немного волшебства")
+    function startBigHeartsAndFireworks() {
+        // Большие сердечки взлетают вверх
+        for (let i = 0; i < 22; i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('big-heart');
+                const heartIcons = ['❤️', '💖', '💗', '💓', '💘', '💕'];
+                heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                heart.style.fontSize = `${Math.random() * 35 + 28}px`;
+                heart.style.left = Math.random() * (window.innerWidth - 80) + 40 + 'px';
+                heart.style.bottom = '20px';
+                heart.style.animationDuration = `${Math.random() * 1.4 + 1.6}s`;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2500);
+            }, i * 65);
+        }
+        // Салют из блёсток и конфетти
+        for (let s = 0; s < 90; s++) {
+            setTimeout(() => {
+                const firework = document.createElement('div');
+                firework.classList.add('confetti-flower');
+                firework.style.backgroundColor = `hsl(${Math.random() * 360}, 80%, 65%)`;
+                firework.style.width = Math.random() * 12 + 6 + 'px';
+                firework.style.height = firework.style.width;
+                firework.style.left = Math.random() * window.innerWidth + 'px';
+                firework.style.top = Math.random() * (window.innerHeight * 0.4) + 20 + 'px';
+                firework.style.borderRadius = '50%';
+                document.body.appendChild(firework);
+                setTimeout(() => firework.remove(), 1000);
+            }, s * 20);
+        }
+        const msgDiv = document.createElement('div');
+        msgDiv.innerText = '🎆 С Днём Рождения! 💖🎇';
+        msgDiv.style.cssText = 'position:fixed; top:35%; left:50%; transform:translate(-50%,-50%); background:rgba(255,240,235,0.96); padding:14px 32px; border-radius:60px; font-weight:800; font-size:1.6rem; color:#c54739; z-index:10030; border:2px solid #ffa5a5; backdrop-filter:blur(12px); white-space:nowrap;';
+        document.body.appendChild(msgDiv);
+        setTimeout(() => { msgDiv.style.opacity = '0'; msgDiv.style.transition = '0.8s'; setTimeout(() => msgDiv.remove(), 800); }, 2000);
+    }
+
+    // Автоматическая смена сообщения
+    const tenderMessages = ["⭐ Пусть твоя жизнь сияет, как звёздное небо, полное чудес! ⭐", "🌹 Будь всегда окружёна заботой и нежностью. С днём рождения, родная! 🌹", "🍃 Пусть сбудутся самые заветные мечты, а любовь будет твоей главной силой! 🍃"];
+    let msgIdx = 0;
+    setInterval(() => {
+        const loveDiv = document.getElementById('loveMessage');
+        if (loveDiv) { msgIdx = (msgIdx + 1) % tenderMessages.length; loveDiv.innerHTML = `<p>${tenderMessages[msgIdx]}</p>`; loveDiv.style.transform = 'scale(1.01)'; setTimeout(() => { if(loveDiv) loveDiv.style.transform = 'scale(1)'; }, 250); }
+    }, 8500);
+
+    // Запуск атмосферы
+    setInterval(() => {
+        const container = document.getElementById('floatingAmbient');
+        if (container) {
+            const el = document.createElement('div'); el.classList.add('float-item');
+            const icons = ['🌸', '🌼', '🌺', '✨', '🍀', '🍃', '🎈', '💫', '🌹'];
+            el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            el.style.fontSize = `${Math.random() * 22 + 16}px`;
+            el.style.left = Math.random() * 100 + '%';
+            el.style.animationDuration = `${Math.random() * 9 + 7}s`;
+            container.appendChild(el); setTimeout(() => el.remove(), 11000);
+        }
+    }, 800);
+
+    window.addEventListener('load', () => {
+        buildWordBackground(); buildWishes(); buildPhotoGallery();
+        document.getElementById('burstGentleBtn')?.addEventListener('click', (e) => {
+            startBigHeartsAndFireworks();
+            const rect = e.target.getBoundingClientRect();
+            for (let i=0;i<12;i++) createBlossomBurst(rect.left + rect.width/2 + (Math.random()-0.5)*40, rect.top + rect.height/2 + (Math.random()-0.5)*30);
+        });
+        // Свежий spark при движении мыши
+        let throttle; window.addEventListener('mousemove', (e) => { if (throttle) return; throttle = setTimeout(() => { if (Math.random() > 0.77) { const sp = document.createElement('div'); sp.className = 'cursor-spark'; sp.innerHTML = ['🌸','✨','🍃','🌼','💫'][Math.floor(Math.random()*5)]; sp.style.left = e.clientX+'px'; sp.style.top = e.clientY+'px'; document.body.appendChild(sp); setTimeout(()=>sp.remove(),600); } throttle = null; }, 70); });
+    });
+</script>
+</body>
+</html>
